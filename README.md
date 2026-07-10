@@ -1,6 +1,6 @@
 # Aarav Shah
 
-**CS @ UC Riverside | AI/ML • Reinforcement Learning • Quant Finance • Computational Neuroscience**
+**CS @ Umass Amherst | AI/ML • Reinforcement Learning • Quant Finance • Computational Neuroscience**
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Aarav%20Shah-blue?logo=linkedin)](https://www.linkedin.com/in/aarav-shah-9b878329a/)
 [![Email](https://img.shields.io/badge/Email-ashah264%40ucr.edu-red?logo=gmail)](mailto:ashah264@ucr.edu)
