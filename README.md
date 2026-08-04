@@ -1,115 +1,43 @@
 # Aarav Shah
 
-**CS @ Umass Amherst | AI/ML • Reinforcement Learning • Quant Finance • Computational Neuroscience**
+Computer science undergraduate at UMass Amherst. I work on reinforcement learning that stays reliable when the environment changes underneath it.
 
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Aarav%20Shah-blue?logo=linkedin)](https://www.linkedin.com/in/aarav-shah-9b878329a/)
-[![Email](https://img.shields.io/badge/Email-ashah264%40ucr.edu-red?logo=gmail)](mailto:ashah264@ucr.edu)
+Most RL results assume the world stands still. Deployed systems don't get that assumption, and the gap between the two is where I spend my time. In practice that splits into proving what a method can and cannot do — regret bounds, sample complexity, and the occasional impossibility result — and building the benchmarks and instrumentation that test whether the theory survives contact with a real training run.
 
----
+[aarav-shah.com](https://aarav-shah.com) · [aarnshah@umass.edu](mailto:aarnshah@umass.edu) · [LinkedIn](https://www.linkedin.com/in/aarav-shah-9b878329a/)
 
-## 🧠 About Me
+## Publications
 
-- 🎓 CS Student @ UC Riverside (GPA: 3.97) — IB Diploma, Indus International School Pune
-- 🔬 Undergraduate Researcher — **Hyperspectral Imaging** with Prof. Saragadam (tensor decomposition: SVD, CP, Tucker vs. neural implicit modeling, 98.7% reconstruction accuracy, targeting IEEE CVPR)
-- 📡 Co-author on **exoplanet habitability** research — Bayesian hierarchical modeling + Random Forest on 4,510 NASA Exoplanet Archive planets
-- 💊 Co-author on **AI in Drug Discovery & Materials Science** — Springer Nature submission (41-page review, mathematical frameworks + GNNs + topological data analysis)
-- 📐 Co-author on **Mathematics & Physics in the 21st Century** — AI-augmented discovery, Langlands program, TQFT, ECC
-- 📦 Published IEEE-format paper on **ARIMA Inventory Forecasting** — RMSE 15.05, Walmart benchmark validation
-- 🤖 Author — **Forecast-Seeded Non-Stationary RL (FS-NRLF)**: 16–21% profit gain, 54.8% stock-out reduction over PPO on M5 benchmark (3,049 products, 5.4M records); under double-blind review
-- 🏭 Author — **Modern Digital Supply Chain Architecture** white paper: integrated AI forecasting (ARIMA/LSTM/Transformer), IoT sensing, blockchain traceability, RPA automation, and SAP S4HANA ERP
-- 🏆 Silver Medal — 5th International STEM Olympiad (Top 5 globally, Frankfurt); Top 200 Under-19 Chess (AICF); 2× District Champion
-- 🎯 Targeting FAANG SWE/MLE internships and Quant/Research Engineer roles
+**Quantifying detection bias and recovering habitable zone occurrence rates in the NASA exoplanet archive**
+Aarav Shah, Saummya Salve, Shreyansh Joshi. *Astronomy and Computing* 57, 101170 (2026).
+[doi.org/10.1016/j.ascom.2026.101170](https://doi.org/10.1016/j.ascom.2026.101170)
 
----
+## Working paper
 
-## 🚀 Featured Projects
+**Audit or Early Warning? A Benchmark for Online Detectors of Reward Hacking**
 
-| Project | Description | Stack |
-|---------|-------------|-------|
-| [**Habitability Assessment**](https://github.com/Aarav500/habitability-assessment) | 3-model framework (Bayesian MCMC + Random Forest + Logistic Regression) to correct transit survey bias on 4,510 exoplanets. R²=0.835, 100% HZ recall, 36 PLATO candidates | Python, emcee, scikit-learn, NASA API |
-| [**Inventory Quantum**](https://github.com/Aarav500/inventory-quantum) | Quantum-Enhanced Retail Optimization — 22,500-line system integrating Temporal Fusion Transformers, QAOA quantum algorithms, Conservative Q-Learning. NeurIPS-format paper authored | Python, FastAPI, Docker, Qiskit |
-| [**NeuroForge**](https://github.com/Aarav500/neuroforge) | Biophysical neuron simulation engine with GPU acceleration | Python, Julia, CUDA |
-| [**RL Portfolio Rebalancing**](https://github.com/Aarav500/rl-portfolio-rebalancing) | Deep RL agent for dynamic portfolio optimization | Python, PyTorch, FinRL |
-| [**ARIMA Inventory Forecasting**](https://github.com/Aarav500/arima-forecasting) | Multi-dimensional ARIMA evaluation (accuracy, complexity, robustness, stability) — RMSE 15.05 on primary retail data, Walmart secondary validation | Python, statsmodels |
-| [**AutoApply**](https://github.com/Aarav500/Autoapply) | Autonomous job application platform with AI-generated CVs | Next.js, TypeScript, AWS S3 |
-| [**ML Platform**](https://github.com/Aarav500) | 15,000-line ML platform — Custom Neural Bradley-Terry architecture, 0.987 AUC-ROC, Monte Carlo simulation (10K iterations), AWS EC2 + PostgreSQL | Python, AWS, PostgreSQL |
+Practitioners hope to catch reward hacking mid-training from signals the trainer already emits — evaluator disagreement, entropy collapse, KL drift. I built a benchmark that induces hacking on demand and measures true quality with a held-out programmatic oracle, which splits the problem cleanly. Hacking is easy to identify after the fact: disagreement separates hacked from benign runs at AUROC 0.98. But nothing gives early warning — every detector's true-positive rate is 0 before quality has already degraded. Disagreement is a consequence of hacking, not a predictor of it.
 
----
+Draft available on request.
 
-## 📄 Research & Publications
+## Code
 
-| Paper | Venue | Status |
-|-------|-------|--------|
-| *Forecasts as Priors over Initial States: Sample-Efficient RL for Predictable Non-Stationarity* (FS-NRLF) — 16–21% profit gain, 54.8% stock-out reduction over PPO on M5 (3,049 products, 5.4M records) | Under Double-Blind Review | Submitted |
-| *Modern Digital Supply Chain Architecture* — Integrated AI forecasting (ARIMA/LSTM/Transformer ensemble), IoT sensing, blockchain traceability, RPA automation, SAP S4HANA ERP | White Paper | Published |
-| *Mathematical Frameworks and AI Applications in Drug Discovery and Materials Science* | Springer Nature | Under Review |
-| *Mathematics and Physics in the Early 21st Century: Foundations, Collaboration, and AI-Augmented Discovery* | Springer Nature AI | Under Review |
-| *Integrating ARIMA, Quantum Decision Models, and RL for Omnichannel Retail* | Springer Nature | Under Review |
-| *Multi-Dimensional ARIMA Performance Analysis for Inventory Forecasting* | IEEE | Under Review |
-| *Quantifying Detection Bias and Recovering Habitable Zone Occurrence Rates* (3-Model Framework) | Conference-targeted | In Preparation |
+**[rhob](https://github.com/Aarav500/rhob)** — Reward Hacking Onset Benchmark. Induces hacking on demand, measures true quality with a held-out oracle, and scores any detector per step for lead time and specificity. The result holds across two failure families, two optimizers (GRPO, RLOO), two model families (Qwen, Gemma), and two scales, and regenerates from frozen, hashed data. This is the benchmark behind the paper above.
 
----
+**[flight-recorder](https://github.com/Aarav500/flight-recorder)** — Onset-detection diagnostics for GRPO post-training. Hooks into an existing trainer and streams rollout geometry — KL acceleration against the frozen reference, entropy, advantage statistics — as the run proceeds.
 
-## 💼 Experience
+**[inventory-quantum](https://github.com/Aarav500/inventory-quantum)** — Offline-RL inventory system. A Temporal Fusion Transformer produces demand distributions, QAOA handles shelf allocation as a QUBO, and Conservative Q-Learning keeps the replenishment policy inside the support of the logged data.
 
-**AI/ML Engineering Intern — SAP** *(Dec 2024 – Present, Part-time)*
-- Implementing production AI for enterprise workforce management serving 10,000+ users
-- Conducting A/B testing and deploying ML models (Python, TensorFlow)
+**[retail-forecasting-benchmark](https://github.com/Aarav500/retail-forecasting-benchmark)** — Regime-dependent benchmark of ARIMA against modern forecasting methods on small-scale retail demand. Which method wins turns out to depend on the demand regime rather than being universal.
 
-**AI Research Specialist — AWS & NUS Singapore** *(Dec 2023 – Jan 2024)*
-- Competitive international program; achieved **99.8% model accuracy** — highest in cohort (12 countries)
-- Developed transfer learning + model compression for edge deployment
+## Background
 
-**Undergraduate Researcher — UC Riverside (Prof. Saragadam)** *(Sep 2025 – Present)*
-- Hyperspectral imaging: comparing tensor decomposition (SVD, CP, Tucker) vs. neural implicit modeling
-- 98.7% reconstruction accuracy; targeting IEEE CVPR publication
+AI/ML engineering intern at SAP, building production ML for enterprise workforce systems. Previously at UC Riverside, where I worked with Prof. Saragadam on hyperspectral reconstruction and founded BRIDGE, an interdisciplinary undergraduate research initiative. Silver medal at the 5th International STEM Olympiad, Frankfurt.
 
-**Founder & Program Director — BRIDGE Interdisciplinary Research Initiative @ UCR** *(Oct 2025 – Present)*
-- 15 STEM + 5 humanities/social science underclassmen; 8 collaborative research projects
-- 2 conference presentations; 2 department partners
+## Reading
 
-**Founder — AI for Community Impact Program** *(Jan 2024 – Present)*
-- Connected 15 HS students with 8 nonprofits for ML solutions; 30% efficiency improvement for 3 orgs
-- Mentored 12 students in Python/DS
+What I keep going back to, if you want the shape of the problem:
 
-**Curriculum Manager — Daricha Foundation** *(May 2024 – Feb 2025)*
-- Led curriculum for 200 underprivileged students across 5 centers
-- Raised course completion from 45% → 85%; trained 15 instructors; 35% test score improvement
-
----
-
-## 🏆 Awards & Certifications
-
-- 🥈 **Silver Medal** — 5th International STEM Olympiad (Top 5 globally, 500 students, 40 countries, Frankfurt)
-- ♟️ **Top 200 Under-19 India Chess** — AICF; 2× State representative at Nationals; 2× District Champion
-- 🏓 **State Table Tennis** — Divisional & District Champion (TTFI)
-- 🥇 **1st Place** — Code Day Hackathon (gesture recognition, 92% accuracy, OpenCV + CNNs)
-- 🏅 **Top Performer** — AWS & NUS AI Research Program (99.8% accuracy, highest in cohort)
-- 📜 **IBM Full Stack Development Professional Certificate** — React, Node.js, Docker, Kubernetes, CI/CD
-
----
-
-## 🛠️ Tech Stack
-
-**Languages:** Python · C++ · Julia · TypeScript · SQL
-
-**ML/AI:** PyTorch · TensorFlow · scikit-learn · Hugging Face · spaCy · emcee (MCMC)
-
-**Quant/Finance:** FinRL · QAOA · QUBO · Conformal Prediction · ARIMA · TFT
-
-**Research:** Tensor Decomposition (SVD, CP, Tucker) · GNNs · Topological Data Analysis · Bayesian Inference
-
-**Infra:** AWS · Docker · FastAPI · Next.js · PostgreSQL · Redis
-
-**Tools:** Git · Linux · Jupyter · LaTeX
-
----
-
-## 📊 GitHub Stats
-
-![Aarav's GitHub Stats](https://github-readme-stats.vercel.app/api?username=Aarav500&show_icons=true&theme=tokyonight&hide_border=true)
-![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=Aarav500&layout=compact&theme=tokyonight&hide_border=true)
-
----
-
-> *"Build things that are hard to build."*
+- [Reinforcement Learning for Non-Stationary MDPs: The Blessing of (More) Optimism](https://arxiv.org/abs/2006.14389) — Cheung, Simchi-Levi & Zhu
+- [Non-stationary RL without Prior Knowledge: An Optimal Black-box Approach](https://arxiv.org/abs/2102.05406) — Wei & Luo
+- [Fast TRAC: A Parameter-Free Optimizer for Lifelong Reinforcement Learning](https://arxiv.org/abs/2405.16642) — Muppidi, Zhang & Yang
