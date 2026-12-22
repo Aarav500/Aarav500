@@ -16,15 +16,15 @@ Aarav Shah, Saummya Salve, Shreyansh Joshi. *Astronomy and Computing* 57, 101170
 
 **Audit or Early Warning? A Benchmark for Online Detectors of Reward Hacking**
 
-Practitioners hope to catch reward hacking mid-training from signals the trainer already emits — evaluator disagreement, entropy collapse, KL drift. I built a benchmark that induces hacking on demand and measures true quality with a held-out programmatic oracle, which splits the problem cleanly. Hacking is easy to identify after the fact: disagreement separates hacked from benign runs at AUROC 0.98. But nothing gives early warning — every detector's true-positive rate is 0 before quality has already degraded. Disagreement is a consequence of hacking, not a predictor of it.
+Can the signals a trainer already logs warn you that a run is about to start reward hacking? The benchmark counts a detector's alarms before the policy's code starts failing a strict held-out oracle, and compares them with its alarms on benign runs. In two pre-registered tests, the early-alarm rate of evaluator disagreement, the primary detector, couldn't be told apart from its false-alarm rate. No secondary detector met the rule I'd set in advance either. Both tests cover one setting, a 1.5B policy trained with GRPO against a 0.5B LLM judge. They don't show that early warning is impossible: an advantage below 25 percentage points is still open.
 
 Draft available on request.
 
 ## Code
 
-**[rhob](https://github.com/Aarav500/rhob)** — Reward Hacking Onset Benchmark. Induces hacking on demand, measures true quality with a held-out oracle, and scores any detector per step for lead time and specificity. The result holds across two failure families, two optimizers (GRPO, RLOO), two model families (Qwen, Gemma), and two scales, and regenerates from frozen, hashed data. This is the benchmark behind the paper above.
+**[rhob](https://github.com/Aarav500/rhob)** — A reward-hacking benchmark, and a study of the checks inside it that couldn't fail. It has 33 environment families and 30 detectors, and it comes with `cannotfail`, a tool for finding such checks in other benchmarks.
 
-**[flight-recorder](https://github.com/Aarav500/flight-recorder)** — Onset-detection diagnostics for GRPO post-training. Hooks into an existing trainer and streams rollout geometry — KL acceleration against the frozen reference, entropy, advantage statistics — as the run proceeds.
+**[Flight Recorder](https://flightrecorder.aarav-shah.com)** — Records what a GRPO post-training run exposes at each step, such as entropy and KL against the frozen reference, and scores online detectors of reward hacking against benign runs. It isn't a validated early detector. This is the code behind the working paper above, and it's private for now.
 
 **[inventory-quantum](https://github.com/Aarav500/inventory-quantum)** — Offline-RL inventory system. A Temporal Fusion Transformer produces demand distributions, QAOA handles shelf allocation as a QUBO, and Conservative Q-Learning keeps the replenishment policy inside the support of the logged data.
 
