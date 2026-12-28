@@ -30,6 +30,14 @@ Draft available on request.
 
 **[retail-forecasting-benchmark](https://github.com/Aarav500/retail-forecasting-benchmark)** — Regime-dependent benchmark of ARIMA against modern forecasting methods on small-scale retail demand. Which method wins turns out to depend on the demand regime rather than being universal.
 
+## Open source
+
+- **PyTorch RL:** fixed an overflow in the MPPI planner ([merged](https://github.com/pytorch/rl/pull/4721)). A fix for its math grader is [in review](https://github.com/pytorch/rl/pull/5019).
+- **Inspect Evals (UK AISI):** my Inspect port of Roth et al.'s Hack-Verifiable Terminal Bench is [on the register](https://github.com/UKGovernmentBEIS/inspect_evals/pull/2540). I've also reported ways a wrong answer passes in seven of its coding benchmarks ([2860](https://github.com/UKGovernmentBEIS/inspect_evals/issues/2860), [2861](https://github.com/UKGovernmentBEIS/inspect_evals/issues/2861), [2868](https://github.com/UKGovernmentBEIS/inspect_evals/issues/2868), [2913](https://github.com/UKGovernmentBEIS/inspect_evals/issues/2913)).
+- **Inspect AI (UK AISI):** reported a token-limit bug on Bedrock, [since fixed](https://github.com/UKGovernmentBEIS/inspect_ai/issues/5569).
+- **hack-verifiable-environments:** two merged pull requests ([2](https://github.com/MajoRoth/hack-verifiable-environments/pull/2), [3](https://github.com/MajoRoth/hack-verifiable-environments/pull/3)).
+- **Other grader bugs I've reported:** [verl](https://github.com/verl-project/verl/issues/8656), [SkyRL](https://github.com/skyrl-project/SkyRL/issues/2756), [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness/issues/4585), [OpenCompass](https://github.com/open-compass/opencompass/issues/2746) and [reasoning-gym](https://github.com/open-thought/reasoning-gym/issues/597).
+
 ## Background
 
 AI/ML engineering intern at SAP, building production ML for enterprise workforce systems. Previously at UC Riverside, where I worked with Prof. Saragadam on hyperspectral reconstruction and founded BRIDGE, an interdisciplinary undergraduate research initiative. Silver medal at the 5th International STEM Olympiad, Frankfurt.
